@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Timeline Calculator | USA Triathlon</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #003B5C;
+            --bright-blue: #00A3E0;
+            --red: #E4002B;
+            --white: #FFFFFF;
+            --light-gray: #F5F7FA;
+            --medium-gray: #E1E5EB;
+            --dark-gray: #2D3748;
+            --text-gray: #4A5568;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--light-gray);
+            color: var(--dark-gray);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Header Banner */
+        .header {
+            background: linear-gradient(135deg, var(--navy) 0%, #002740 100%);
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 59, 92, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(135deg, transparent 0%, rgba(0, 163, 224, 0.1) 100%);
+            pointer-events: none;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--red) 0%, var(--red) 33%, var(--white) 33%, var(--white) 66%, var(--bright-blue) 66%, var(--bright-blue) 100%);
+        }
+
+        .logo-container {
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-container img {
+            height: 60px;
+            width: auto;
+        }
+
+        .header-content {
+            flex: 1;
+        }
+
+        .header h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .header p {
+            color: var(--bright-blue);
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Instructions Panel */
+        .instructions {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--bright-blue);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .instructions h3 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--navy);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            margin-bottom: 0.75rem;
+        }
+
+        .instructions p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* Grid Layout */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 400px 1fr;
+            gap: 2rem;
+        }
+
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Input Panel */
+        .input-panel {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .panel-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .panel-header svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--bright-blue);
+        }
+
+        .panel-content {
+            padding: 1.5rem;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin: 1.5rem 0 1rem 0;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--medium-gray);
+        }
+
+        .section-header:first-child {
+            margin-top: 0;
+        }
+
+        .section-header h4 {
+            font-family: 'Oswald', sans-serif;
+            color: var(--navy);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .section-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+        }
+
+        .section-icon.swim { background: var(--bright-blue); color: white; }
+        .section-icon.bike { background: var(--red); color: white; }
+        .section-icon.run { background: var(--navy); color: white; }
+        .section-icon.race { background: #28A745; color: white; }
+
+        /* Form Groups */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--dark-gray);
+            margin-bottom: 0.4rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        .form-row-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0.75rem;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.6rem 0.75rem;
+            border: 2px solid var(--medium-gray);
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: 'Source Sans Pro', sans-serif;
+            transition: all 0.2s ease;
+            background: var(--white);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--bright-blue);
+            box-shadow: 0 0 0 3px rgba(0, 163, 224, 0.15);
+        }
+
+        .input-hint {
+            font-size: 0.75rem;
+            color: var(--text-gray);
+            margin-top: 0.25rem;
+        }
+
+        /* Calculate Button */
+        .calculate-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--red) 0%, #c4001f 100%);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 15px rgba(228, 0, 43, 0.3);
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(228, 0, 43, 0.4);
+        }
+
+        .calculate-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Results Panel */
+        .results-panel {
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        .results-header {
+            background: var(--navy);
+            color: var(--white);
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .results-header h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .print-btn {
+            background: var(--bright-blue);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .print-btn:hover {
+            background: #008bc4;
+        }
+
+        .print-btn svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .results-content {
+            padding: 1.5rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        /* Timeline Tables */
+        .timeline-section {
+            margin-bottom: 2rem;
+        }
+
+        .timeline-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-title {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-title h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+
+        .timeline-title.swim h4 { color: var(--bright-blue); }
+        .timeline-title.bike h4 { color: var(--red); }
+        .timeline-title.run h4 { color: var(--navy); }
+
+        .timeline-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .timeline-badge.swim { background: rgba(0, 163, 224, 0.15); color: var(--bright-blue); }
+        .timeline-badge.bike { background: rgba(228, 0, 43, 0.15); color: var(--red); }
+        .timeline-badge.run { background: rgba(0, 59, 92, 0.15); color: var(--navy); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        thead {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        thead th {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            font-size: 0.8rem;
+        }
+
+        thead th:first-child {
+            border-radius: 6px 0 0 0;
+        }
+
+        thead th:last-child {
+            border-radius: 0 6px 0 0;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--medium-gray);
+            transition: background 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: var(--light-gray);
+        }
+
+        tbody tr:last-child {
+            border-bottom: none;
+        }
+
+        tbody td {
+            padding: 0.75rem 1rem;
+        }
+
+        .checkpoint-name {
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .time-fast { color: #28A745; font-weight: 600; }
+        .time-median { color: var(--bright-blue); font-weight: 600; }
+        .time-slow { color: var(--red); font-weight: 600; }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-gray);
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 1.5rem;
+            fill: var(--medium-gray);
+        }
+
+        .empty-state h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.2rem;
+            color: var(--dark-gray);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Summary Cards */
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, var(--light-gray) 0%, var(--white) 100%);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--medium-gray);
+        }
+
+        .summary-card h5 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--text-gray);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .summary-card .value {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .summary-card.fast .value { color: #28A745; }
+        .summary-card.median .value { color: var(--bright-blue); }
+        .summary-card.slow .value { color: var(--red); }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+            }
+
+            .header {
+                background: var(--navy) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .input-panel {
+                display: none;
+            }
+
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                padding: 0;
+            }
+
+            .results-panel {
+                box-shadow: none;
+            }
+
+            .print-btn {
+                display: none;
+            }
+
+            .results-content {
+                max-height: none;
+            }
+
+            thead {
+                background: var(--navy) !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.25rem;
+            }
+
+            .header h1 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .form-row, .form-row-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .summary-cards {
+                grid-template-columns: 1fr;
+            }
+
+            table {
+                font-size: 0.8rem;
+            }
+
+            thead th, tbody td {
+                padding: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <!-- USA Triathlon Events Logo -->
+            <img src="https://raw.githubusercontent.com/JustinTrolle/USAT-Images/69b6aab23b4b83a5a48a695384609d41462aac46/USA_Triathlon_Events_Logo_Transparent.png" alt="USA Triathlon Events Logo">
+        </div>
+        <div class="header-content">
+            <h1>Course Timeline Calculator</h1>
+            <p>Project athlete arrival times at course checkpoints</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="instructions">
+            <h3>How to Use This Calculator</h3>
+            <p>Enter your race start times, course distances, and expected pace ranges to generate a detailed timeline showing when fastest, median, and slowest athletes will reach each checkpoint. Use this for planning road closures, staff scheduling, and safety resource deployment.</p>
+        </div>
+
+        <div class="main-grid">
+            <div class="input-panel">
+                <div class="panel-header">
+                    <svg viewBox="0 0 24 24"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM9 10H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2zm-8 4H7v2h2v-2zm4 0h-2v2h2v-2zm4 0h-2v2h2v-2z"/></svg>
+                    Race Configuration
+                </div>
+                <div class="panel-content">
+                    <!-- Race Start Section -->
+                    <div class="section-header">
+                        <div class="section-icon race">🏁</div>
+                        <h4>Race Start</h4>
+                    </div>
+                    <div class="form-group">
+                        <label>First Wave Start Time</label>
+                        <input type="time" id="firstWaveStart" value="06:50">
+                    </div>
+                    <div class="form-group">
+                        <label>Last Wave Start Time</label>
+                        <input type="time" id="lastWaveStart" value="07:22">
+                    </div>
+                    <div class="form-group">
+                        <label>Transition Time (minutes)</label>
+                        <input type="number" id="transitionTime" value="2" min="0" max="10">
+                        <div class="input-hint">Average time athletes spend in transition</div>
+                    </div>
+
+                    <!-- Swim Section -->
+                    <div class="section-header">
+                        <div class="section-icon swim">🏊</div>
+                        <h4>Swim</h4>
+                    </div>
+                    <div class="form-group">
+                        <label>Swim Distance</label>
+                        <div class="form-row">
+                            <input type="number" id="swimDistance" value="1500" min="0" step="100">
+                            <select id="swimUnit">
+                                <option value="meters">Meters</option>
+                                <option value="yards">Yards</option>
+                                <option value="miles">Miles</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Swim Pace (per 100m/yd)</label>
+                        <div class="form-row-3">
+                            <div>
+                                <input type="text" id="swimFast" value="1:12" placeholder="Fast">
+                                <div class="input-hint">Fast</div>
+                            </div>
+                            <div>
+                                <input type="text" id="swimMedian" value="2:20" placeholder="Median">
+                                <div class="input-hint">Median</div>
+                            </div>
+                            <div>
+                                <input type="text" id="swimSlow" value="4:00" placeholder="Slow">
+                                <div class="input-hint">Slow</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bike Section -->
+                    <div class="section-header">
+                        <div class="section-icon bike">🚴</div>
+                        <h4>Bike</h4>
+                    </div>
+                    <div class="form-group">
+                        <label>Bike Distance</label>
+                        <div class="form-row">
+                            <input type="number" id="bikeDistance" value="40" min="0" step="0.5">
+                            <select id="bikeUnit">
+                                <option value="km">Kilometers</option>
+                                <option value="miles">Miles</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bike Checkpoint Interval</label>
+                        <div class="form-row">
+                            <input type="number" id="bikeInterval" value="5" min="1">
+                            <select id="bikeIntervalUnit">
+                                <option value="miles">Miles</option>
+                                <option value="km">Kilometers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Bike Speed (MPH)</label>
+                        <div class="form-row-3">
+                            <div>
+                                <input type="number" id="bikeFast" value="25" min="5" max="40" step="0.5">
+                                <div class="input-hint">Fast</div>
+                            </div>
+                            <div>
+                                <input type="number" id="bikeMedian" value="19.5" min="5" max="40" step="0.5">
+                                <div class="input-hint">Median</div>
+                            </div>
+                            <div>
+                                <input type="number" id="bikeSlow" value="12" min="5" max="40" step="0.5">
+                                <div class="input-hint">Slow</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Run Section -->
+                    <div class="section-header">
+                        <div class="section-icon run">🏃</div>
+                        <h4>Run</h4>
+                    </div>
+                    <div class="form-group">
+                        <label>Run Distance</label>
+                        <div class="form-row">
+                            <input type="number" id="runDistance" value="10" min="0" step="0.5">
+                            <select id="runUnit">
+                                <option value="km">Kilometers</option>
+                                <option value="miles">Miles</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Run Checkpoint Interval</label>
+                        <div class="form-row">
+                            <input type="number" id="runInterval" value="1" min="0.5" step="0.5">
+                            <select id="runIntervalUnit">
+                                <option value="miles">Miles</option>
+                                <option value="km">Kilometers</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Run Pace (min/mile)</label>
+                        <div class="form-row-3">
+                            <div>
+                                <input type="text" id="runFast" value="6:00" placeholder="Fast">
+                                <div class="input-hint">Fast</div>
+                            </div>
+                            <div>
+                                <input type="text" id="runMedian" value="10:00" placeholder="Median">
+                                <div class="input-hint">Median</div>
+                            </div>
+                            <div>
+                                <input type="text" id="runSlow" value="18:00" placeholder="Slow">
+                                <div class="input-hint">Slow</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="calculate-btn" onclick="calculateTimeline()">
+                        Generate Timeline
+                    </button>
+                </div>
+            </div>
+
+            <div class="results-panel">
+                <div class="results-header">
+                    <h3>Course Timeline Results</h3>
+                    <button class="print-btn" onclick="window.print()">
+                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 8H5c-1.66 0-3 1.34-3 3v6h4v4h12v-4h4v-6c0-1.66-1.34-3-3-3zm-3 11H8v-5h8v5zm3-7c-.55 0-1-.45-1-1s.45-1 1-1 1 .45 1 1-.45 1-1 1zm-1-9H6v4h12V3z"/></svg>
+                        Print
+                    </button>
+                </div>
+                <div class="results-content" id="resultsContent">
+                    <div class="empty-state">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                        <h4>Enter Race Details</h4>
+                        <p>Configure your race parameters and click "Generate Timeline" to see projected checkpoint times.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Parse time string (MM:SS) to minutes
+        function parseTimeToMinutes(timeStr) {
+            const parts = timeStr.split(':');
+            if (parts.length === 2) {
+                return parseInt(parts[0]) + parseInt(parts[1]) / 60;
+            }
+            return parseFloat(timeStr) || 0;
+        }
+
+        // Parse HH:MM time to Date object
+        function parseStartTime(timeStr) {
+            const [hours, minutes] = timeStr.split(':').map(Number);
+            const date = new Date();
+            date.setHours(hours, minutes, 0, 0);
+            return date;
+        }
+
+        // Format Date to HH:MM AM/PM
+        function formatTime(date) {
+            return date.toLocaleTimeString('en-US', { 
+                hour: 'numeric', 
+                minute: '2-digit',
+                hour12: true 
+            });
+        }
+
+        // Add minutes to a Date
+        function addMinutes(date, minutes) {
+            return new Date(date.getTime() + minutes * 60000);
+        }
+
+        // Calculate swim time in minutes
+        function calculateSwimTime(distance, unit, pace100) {
+            let distanceIn100s;
+            if (unit === 'meters') {
+                distanceIn100s = distance / 100;
+            } else if (unit === 'yards') {
+                distanceIn100s = distance / 100;
+            } else { // miles
+                distanceIn100s = (distance * 1609.34) / 100;
+            }
+            return distanceIn100s * parseTimeToMinutes(pace100);
+        }
+
+        // Calculate bike time in minutes
+        function calculateBikeTime(distance, unit, speedMph) {
+            let distanceMiles = unit === 'km' ? distance * 0.621371 : distance;
+            return (distanceMiles / speedMph) * 60;
+        }
+
+        // Calculate run time in minutes
+        function calculateRunTime(distance, unit, pacePerMile) {
+            let distanceMiles = unit === 'km' ? distance * 0.621371 : distance;
+            return distanceMiles * parseTimeToMinutes(pacePerMile);
+        }
+
+        // Main calculation function
+        function calculateTimeline() {
+            // Get inputs
+            const firstWaveStart = parseStartTime(document.getElementById('firstWaveStart').value);
+            const lastWaveStart = parseStartTime(document.getElementById('lastWaveStart').value);
+            const transitionTime = parseFloat(document.getElementById('transitionTime').value) || 2;
+
+            // Swim inputs
+            const swimDistance = parseFloat(document.getElementById('swimDistance').value);
+            const swimUnit = document.getElementById('swimUnit').value;
+            const swimFast = document.getElementById('swimFast').value;
+            const swimMedian = document.getElementById('swimMedian').value;
+            const swimSlow = document.getElementById('swimSlow').value;
+
+            // Bike inputs
+            const bikeDistance = parseFloat(document.getElementById('bikeDistance').value);
+            const bikeUnit = document.getElementById('bikeUnit').value;
+            const bikeInterval = parseFloat(document.getElementById('bikeInterval').value);
+            const bikeIntervalUnit = document.getElementById('bikeIntervalUnit').value;
+            const bikeFast = parseFloat(document.getElementById('bikeFast').value);
+            const bikeMedian = parseFloat(document.getElementById('bikeMedian').value);
+            const bikeSlow = parseFloat(document.getElementById('bikeSlow').value);
+
+            // Run inputs
+            const runDistance = parseFloat(document.getElementById('runDistance').value);
+            const runUnit = document.getElementById('runUnit').value;
+            const runInterval = parseFloat(document.getElementById('runInterval').value);
+            const runIntervalUnit = document.getElementById('runIntervalUnit').value;
+            const runFast = document.getElementById('runFast').value;
+            const runMedian = document.getElementById('runMedian').value;
+            const runSlow = document.getElementById('runSlow').value;
+
+            // Calculate swim times
+            const swimTimeFast = calculateSwimTime(swimDistance, swimUnit, swimFast);
+            const swimTimeMedian = calculateSwimTime(swimDistance, swimUnit, swimMedian);
+            const swimTimeSlow = calculateSwimTime(swimDistance, swimUnit, swimSlow);
+
+            // Calculate bike times
+            const bikeTimeFast = calculateBikeTime(bikeDistance, bikeUnit, bikeFast);
+            const bikeTimeMedian = calculateBikeTime(bikeDistance, bikeUnit, bikeMedian);
+            const bikeTimeSlow = calculateBikeTime(bikeDistance, bikeUnit, bikeSlow);
+
+            // Calculate run times
+            const runTimeFast = calculateRunTime(runDistance, runUnit, runFast);
+            const runTimeMedian = calculateRunTime(runDistance, runUnit, runMedian);
+            const runTimeSlow = calculateRunTime(runDistance, runUnit, runSlow);
+
+            // Build results HTML
+            let html = '';
+
+            // Summary cards
+            const totalFast = swimTimeFast + bikeTimeFast + runTimeFast + (transitionTime * 2);
+            const totalMedian = swimTimeMedian + bikeTimeMedian + runTimeMedian + (transitionTime * 2);
+            const totalSlow = swimTimeSlow + bikeTimeSlow + runTimeSlow + (transitionTime * 2);
+
+            const formatDuration = (mins) => {
+                const hours = Math.floor(mins / 60);
+                const minutes = Math.round(mins % 60);
+                return hours > 0 ? `${hours}h ${minutes}m` : `${minutes}m`;
+            };
+
+            html += `
+                <div class="summary-cards">
+                    <div class="summary-card fast">
+                        <h5>Fastest Finish</h5>
+                        <div class="value">${formatTime(addMinutes(firstWaveStart, totalFast))}</div>
+                        <small>${formatDuration(totalFast)} total</small>
+                    </div>
+                    <div class="summary-card median">
+                        <h5>Median Finish</h5>
+                        <div class="value">${formatTime(addMinutes(firstWaveStart, totalMedian))}</div>
+                        <small>${formatDuration(totalMedian)} total</small>
+                    </div>
+                    <div class="summary-card slow">
+                        <h5>Last Finish</h5>
+                        <div class="value">${formatTime(addMinutes(lastWaveStart, totalSlow))}</div>
+                        <small>${formatDuration(totalSlow)} total</small>
+                    </div>
+                </div>
+            `;
+
+            // Swim timeline
+            html += `
+                <div class="timeline-section">
+                    <div class="timeline-title swim">
+                        <span class="timeline-badge swim">Swim</span>
+                        <h4>Swim - ${swimDistance} ${swimUnit}</h4>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Checkpoint</th>
+                                <th>Fastest</th>
+                                <th>Median</th>
+                                <th>Slowest</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="checkpoint-name">First Wave In</td>
+                                <td class="time-fast">${formatTime(addMinutes(firstWaveStart, swimTimeFast))}</td>
+                                <td class="time-median">${formatTime(addMinutes(firstWaveStart, swimTimeMedian))}</td>
+                                <td class="time-slow">${formatTime(addMinutes(firstWaveStart, swimTimeSlow))}</td>
+                            </tr>
+                            <tr>
+                                <td class="checkpoint-name">Last Wave In</td>
+                                <td class="time-fast">${formatTime(addMinutes(lastWaveStart, swimTimeFast))}</td>
+                                <td class="time-median">${formatTime(addMinutes(lastWaveStart, swimTimeMedian))}</td>
+                                <td class="time-slow">${formatTime(addMinutes(lastWaveStart, swimTimeSlow))}</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Bike timeline
+            const t1Fast = addMinutes(firstWaveStart, swimTimeFast + transitionTime);
+            const t1Median = addMinutes(firstWaveStart, swimTimeMedian + transitionTime);
+            const t1Slow = addMinutes(lastWaveStart, swimTimeSlow + transitionTime);
+
+            let bikeRows = `
+                <tr>
+                    <td class="checkpoint-name">Transition (T1)</td>
+                    <td class="time-fast">${formatTime(t1Fast)}</td>
+                    <td class="time-median">${formatTime(t1Median)}</td>
+                    <td class="time-slow">${formatTime(t1Slow)}</td>
+                </tr>
+            `;
+
+            // Bike distance in miles for checkpoint calculation
+            const bikeDistanceMiles = bikeUnit === 'km' ? bikeDistance * 0.621371 : bikeDistance;
+            const intervalMiles = bikeIntervalUnit === 'km' ? bikeInterval * 0.621371 : bikeInterval;
+
+            for (let mile = intervalMiles; mile <= bikeDistanceMiles; mile += intervalMiles) {
+                const fraction = mile / bikeDistanceMiles;
+                const checkpointFast = addMinutes(t1Fast, bikeTimeFast * fraction);
+                const checkpointMedian = addMinutes(t1Median, bikeTimeMedian * fraction);
+                const checkpointSlow = addMinutes(t1Slow, bikeTimeSlow * fraction);
+
+                const displayMile = bikeIntervalUnit === 'km' ? 
+                    `${Math.round(mile / 0.621371)} km` : 
+                    `${Math.round(mile)} mile`;
+
+                bikeRows += `
+                    <tr>
+                        <td class="checkpoint-name">${displayMile}</td>
+                        <td class="time-fast">${formatTime(checkpointFast)}</td>
+                        <td class="time-median">${formatTime(checkpointMedian)}</td>
+                        <td class="time-slow">${formatTime(checkpointSlow)}</td>
+                    </tr>
+                `;
+            }
+
+            html += `
+                <div class="timeline-section">
+                    <div class="timeline-title bike">
+                        <span class="timeline-badge bike">Bike</span>
+                        <h4>Bike - ${bikeDistance} ${bikeUnit}</h4>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Checkpoint</th>
+                                <th>Fastest (${bikeFast} mph)</th>
+                                <th>Median (${bikeMedian} mph)</th>
+                                <th>Slowest (${bikeSlow} mph)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${bikeRows}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            // Run timeline
+            const t2Fast = addMinutes(t1Fast, bikeTimeFast + transitionTime);
+            const t2Median = addMinutes(t1Median, bikeTimeMedian + transitionTime);
+            const t2Slow = addMinutes(t1Slow, bikeTimeSlow + transitionTime);
+
+            let runRows = `
+                <tr>
+                    <td class="checkpoint-name">Transition (T2)</td>
+                    <td class="time-fast">${formatTime(t2Fast)}</td>
+                    <td class="time-median">${formatTime(t2Median)}</td>
+                    <td class="time-slow">${formatTime(t2Slow)}</td>
+                </tr>
+            `;
+
+            // Run distance in miles for checkpoint calculation
+            const runDistanceMiles = runUnit === 'km' ? runDistance * 0.621371 : runDistance;
+            const runIntervalMiles = runIntervalUnit === 'km' ? runInterval * 0.621371 : runInterval;
+
+            for (let mile = runIntervalMiles; mile <= runDistanceMiles; mile += runIntervalMiles) {
+                const fraction = mile / runDistanceMiles;
+                const checkpointFast = addMinutes(t2Fast, runTimeFast * fraction);
+                const checkpointMedian = addMinutes(t2Median, runTimeMedian * fraction);
+                const checkpointSlow = addMinutes(t2Slow, runTimeSlow * fraction);
+
+                const displayMile = runIntervalUnit === 'km' ? 
+                    `${Math.round(mile / 0.621371)} km` : 
+                    `${Math.round(mile)} mile`;
+
+                runRows += `
+                    <tr>
+                        <td class="checkpoint-name">${displayMile}</td>
+                        <td class="time-fast">${formatTime(checkpointFast)}</td>
+                        <td class="time-median">${formatTime(checkpointMedian)}</td>
+                        <td class="time-slow">${formatTime(checkpointSlow)}</td>
+                    </tr>
+                `;
+            }
+
+            // Add finish
+            runRows += `
+                <tr style="background: rgba(40, 167, 69, 0.1);">
+                    <td class="checkpoint-name" style="font-weight: 700;">🏆 FINISH</td>
+                    <td class="time-fast" style="font-size: 1.1em;">${formatTime(addMinutes(t2Fast, runTimeFast))}</td>
+                    <td class="time-median" style="font-size: 1.1em;">${formatTime(addMinutes(t2Median, runTimeMedian))}</td>
+                    <td class="time-slow" style="font-size: 1.1em;">${formatTime(addMinutes(t2Slow, runTimeSlow))}</td>
+                </tr>
+            `;
+
+            html += `
+                <div class="timeline-section">
+                    <div class="timeline-title run">
+                        <span class="timeline-badge run">Run</span>
+                        <h4>Run - ${runDistance} ${runUnit}</h4>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Checkpoint</th>
+                                <th>Fastest (${runFast}/mi)</th>
+                                <th>Median (${runMedian}/mi)</th>
+                                <th>Slowest (${runSlow}/mi)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${runRows}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            document.getElementById('resultsContent').innerHTML = html;
+        }
+
+        // Calculate on page load with default values
+        document.addEventListener('DOMContentLoaded', function() {
+            calculateTimeline();
+        });
+    </script>
+</body>
+</html>
